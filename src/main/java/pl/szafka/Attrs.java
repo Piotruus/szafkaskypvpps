@@ -39,7 +39,7 @@ public final class Attrs {
         AttributeInstance in = p.getAttribute(attr);
         if (in == null) return;
         removeFrom(in, key);
-        in.addTransientModifier(new AttributeModifier(key, amount, op, EquipmentSlotGroup.ANY));
+        in.addModifier(new AttributeModifier(key, amount, op, EquipmentSlotGroup.ANY));
     }
 
     public static void remove(Player p, Attribute attr, NamespacedKey key) {
