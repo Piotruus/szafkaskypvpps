@@ -6,25 +6,27 @@ import java.util.List;
 
 /** Kostiumy. Liczby pobierane są z config.yml (sekcja kostiumy.<id>). */
 public enum CostumeType {
-    OG("og", "OG", "&#ffaa00", 0xFFAA00, 3001),
-    STIVKA("stivka", "STIVKA", "&#55ff55", 0x55FF55, 3002),
-    PROFESORKA("profesorka", "PROFESORKA", "&#7dff3a", 0x1A1A2E, 3003),
-    WILKOLACZKA("wilkolaczka", "WILKOŁACZKA", "&#55ffff", 0xC8C8D2, 3004),
-    PLAZOWICZA("plazowicza", "PLAŻOWICZA", "&#ffff55", 0x2EE6E6, 3005),
-    KOSTKA("kostka", "KOSTKA", "&#ffffff", 0xE6E6E6, 3006);
+    OG("og", "OG", "&#ffaa00", 0xFFAA00),
+    STIVKA("stivka", "STIVKA", "&#55ff55", 0x55FF55),
+    PROFESORKA("profesorka", "PROFESORKA", "&#7dff3a", 0x1A1A2E),
+    WILKOLACZKA("wilkolaczka", "WILKOŁACZKA", "&#55ffff", 0xC8C8D2),
+    PLAZOWICZA("plazowicza", "PLAŻOWICZA", "&#ffff55", 0x2EE6E6),
+    KOSTKA("kostka", "KOSTKA", "&#ffffff", 0xE6E6E6);
 
     public final String id;
     public final String label;
     public final String color;
     public final int rgb;
-    public final int cmd;
 
-    CostumeType(String id, String label, String color, int rgb, int cmd) {
+    CostumeType(String id, String label, String color, int rgb) {
         this.id = id;
         this.label = label;
         this.color = color;
         this.rgb = rgb;
-        this.cmd = cmd;
+    }
+
+    public String model() {
+        return "kostium_" + id;
     }
 
     public static CostumeType byId(String id) {

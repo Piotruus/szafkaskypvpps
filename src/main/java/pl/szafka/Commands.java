@@ -117,6 +117,16 @@ public final class Commands implements CommandExecutor, TabCompleter {
             AuraData d = plugin.auras().create(def, target.getName(), days);
             AuraService.giveItem(target, plugin.items().aura(def, d, false));
             s.sendMessage(plugin.msg("admin-ok"));
+        } else if (a[1].equalsIgnoreCase("kostium")) {
+            CostumeType ct = CostumeType.byId(a[3]);
+            if (ct == null) {
+                s.sendMessage(plugin.msg("admin-zly-kostium"));
+                return;
+            }
+            int days = a.length > 4 ? parse(a[4], 7) : 7;
+            int amount = a.length > 5 ? parse(a[5], 1) : 1;
+            AuraService.giveItem(target, plugin.items().costumeItem(ct, days, amount));
+            s.sendMessage(plugin.msg("admin-ok"));
         } else if (a[1].equalsIgnoreCase("zwoj")) {
             String id = a[3].equals("*") ? "*" : a[3].toLowerCase(Locale.ROOT);
             if (!id.equals("*") && CostumeType.byId(id) == null) {
@@ -174,7 +184,7 @@ public final class Commands implements CommandExecutor, TabCompleter {
         if (a.length == 1) {
             out.addAll(List.of("give", "kostium", "reload", "help"));
         } else if (a.length == 2 && a[0].equalsIgnoreCase("give")) {
-            out.addAll(List.of("aura", "zwoj"));
+            out.addAll(List.of("aura", "kostium", "zwoj"));
         } else if (a.length == 2 && a[0].equalsIgnoreCase("kostium")) {
             out.addAll(List.of("give", "take"));
         } else if (a.length == 3) {

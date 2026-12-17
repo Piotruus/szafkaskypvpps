@@ -14,6 +14,7 @@ public final class SzafkaPlugin extends JavaPlugin {
     private CostumeService costumes;
     private AuraService auras;
     private Guis guis;
+    private CostumeVisuals visuals;
 
     @Override
     public void onEnable() {
@@ -26,6 +27,8 @@ public final class SzafkaPlugin extends JavaPlugin {
         costumes = new CostumeService(this);
         auras = new AuraService(this);
         guis = new Guis(this);
+        visuals = new CostumeVisuals(this);
+        visuals.start();
 
         getServer().getPluginManager().registerEvents(new GuiListener(this), this);
         getServer().getPluginManager().registerEvents(new CostumeListener(this), this);
@@ -60,6 +63,7 @@ public final class SzafkaPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (visuals != null) visuals.shutdown();
         if (costumes != null) {
             for (Player p : getServer().getOnlinePlayers()) costumes.clear(p);
         }
@@ -82,6 +86,17 @@ public final class SzafkaPlugin extends JavaPlugin {
 
     public void actionBar(Player p, String text) {
         p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(text));
+    }
+
+    /** Napis na środku ekranu (tytuł + podtytuł). */
+    public void showTitle(Player p, String key, String subtitle) {
+        String t = getConfig().getString("tytuly." + key, "");
+        if (t.isEmpty()) return;
+        p.sendTitle(Text.t(t), subtitle == null ? "" : subtitle, 8, 50, 15);
+    }
+
+    public CostumeVisuals visuals() {
+        return visuals;
     }
 
     public ProfileStore profiles() {

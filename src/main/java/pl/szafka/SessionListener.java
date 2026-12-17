@@ -34,6 +34,7 @@ public final class SessionListener implements Listener {
         Player p = e.getPlayer();
         plugin.costumes().clear(p);
         plugin.perks().forget(p.getUniqueId());
+        plugin.visuals().forget(p);
         plugin.profiles().save();
     }
 
@@ -70,6 +71,20 @@ public final class SessionListener implements Listener {
         if (ad != null) {
             e.setCancelled(true);
             plugin.auras().activate(p, hand, ad);
+            return;
+        }
+
+        Items.CostumeItemData ci = plugin.items().readCostumeItem(hand);
+        if (ci != null) {
+            e.setCancelled(true);
+            CostumeType ct = CostumeType.byId(ci.id());
+            if (ct == null) return;
+            boolean owned = plugin.costumes().owns(plugin.profiles().get(p), ct);
+            long until = plugin.costumes().grant(p, ct, ci.days());
+            hand.setAmount(hand.getAmount() - 1);
+            p.sendMessage(plugin.msg(owned ? "kostium-przedluzony" : "kostium-odblokowany",
+                    "{kostium}", ct.displayName(), "{data}", Text.date(until)));
+            plugin.costumes().equip(p, ct);
             return;
         }
 

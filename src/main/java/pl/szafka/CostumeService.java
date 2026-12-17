@@ -57,6 +57,7 @@ public final class CostumeService {
         if (t.id.equals(pr.costume)) {
             pr.costume = null;
             apply(p);
+            plugin.visuals().restore(p);
         }
     }
 
@@ -65,13 +66,18 @@ public final class CostumeService {
         if (!owns(pr, t)) return false;
         pr.costume = t.id;
         apply(p);
+        plugin.visuals().refresh(p);
+        plugin.showTitle(p, "kostium-zalozony", t.displayName());
         return true;
     }
 
     public void unequip(Player p) {
         Profile pr = plugin.profiles().get(p);
+        CostumeType old = CostumeType.byId(pr.costume);
         pr.costume = null;
         apply(p);
+        plugin.visuals().restore(p);
+        if (old != null) plugin.showTitle(p, "kostium-zdjety", old.displayName());
     }
 
     /** Nakłada atrybuty kostiumu (pancerz +3, bonus perku życia). */
@@ -106,9 +112,11 @@ public final class CostumeService {
         if (t == null || !owns(pr, t)) {
             pr.costume = null;
             apply(p);
+            plugin.visuals().restore(p);
             if (t != null) {
                 pr.costumes.remove(t.id);
                 p.sendMessage(plugin.msg("kostium-wygasl", "{kostium}", t.displayName()));
+                plugin.showTitle(p, "kostium-wygasl", t.displayName());
             }
         }
     }

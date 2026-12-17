@@ -41,7 +41,7 @@ public final class AuraService {
                     a.getString("nazwa", key),
                     a.getString("kolor", "&f"),
                     mat,
-                    a.getInt("cmd", 0),
+                    "aura_" + key.toLowerCase(),
                     Math.max(1, a.getInt("ilosc-efektow", 2)),
                     parse(a.getStringList("domyslne")),
                     parse(a.getStringList("pula"))));
@@ -102,6 +102,7 @@ public final class AuraService {
         hand.setAmount(hand.getAmount() - 1);
         applyEffects(p, data);
         p.sendMessage(plugin.msg("aura-aktywowana", "{aura}", Text.c(def.color()) + def.name()));
+        plugin.showTitle(p, "aura-aktywowana", Text.c(plugin.items().auraName(def)));
         return true;
     }
 

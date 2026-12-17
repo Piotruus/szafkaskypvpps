@@ -23,9 +23,13 @@ import java.util.List;
 public final class Items {
 
     private final SzafkaPlugin plugin;
-    private final NamespacedKey kAuraId, kAuraExp, kAuraOwner, kAuraRerolls, kAuraFx, kScrollCostume, kScrollDays;
+    private final NamespacedKey kAuraId, kAuraExp, kAuraOwner, kAuraRerolls, kAuraFx, kScrollCostume, kScrollDays,
+            kCostumeItem, kCostumeDays;
 
     public record ScrollData(String costume, int days) {
+    }
+
+    public record CostumeItemData(String id, int days) {
     }
 
     public Items(SzafkaPlugin plugin) {
@@ -37,11 +41,19 @@ public final class Items {
         kAuraFx = new NamespacedKey(plugin, "aura_fx");
         kScrollCostume = new NamespacedKey(plugin, "scroll_costume");
         kScrollDays = new NamespacedKey(plugin, "scroll_days");
+        kCostumeItem = new NamespacedKey(plugin, "costume_item");
+        kCostumeDays = new NamespacedKey(plugin, "costume_days");
     }
 
     // ------------------------------------------------------------------ podstawy
 
-    public ItemStack simple(Material mat, String name, int cmd, List<String> lore, boolean glow) {
+    /** Wersja bez modelu (ikony vanilla). */
+    public ItemStack simple(Material mat, String name, int ignored, List<String> lore, boolean glow) {
+        return simple(mat, name, (String) null, lore, glow);
+    }
+
+    /** model = nazwa modelu z paczki zasobów (szafka:<model>) lub null. */
+    public ItemStack simple(Material mat, String name, String model, List<String> lore, boolean glow) {
         ItemStack it = new ItemStack(mat);
         ItemMeta m = it.getItemMeta();
         if (m == null) return it;
@@ -51,7 +63,14 @@ public final class Items {
             for (String s : lore) l.add(Text.c("&r" + s));
             m.setLore(l);
         }
-        if (cmd > 0) m.setCustomModelData(cmd);
+        if (model != null) {
+            try {
+                NamespacedKey key = NamespacedKey.fromString("szafka:" + model);
+                if (key != null) m.setItemModel(key);
+            } catch (Throwable ignored) {
+                // starszy serwer - zostaje wygląd materiału
+            }
+        }
         if (glow) {
             m.addEnchant(Enchantment.UNBREAKING, 1, true);
             m.addItemFlags(ItemFlag.HIDE_ENCHANTS);
@@ -100,7 +119,7 @@ public final class Items {
     /** Przedmiot aury. gui=true -> do slotu w garderobie (bez możliwości użycia). */
     public ItemStack aura(AuraDef def, AuraData d, boolean gui) {
         String last = gui ? "&eKliknij, aby zdjąć aurę!" : "&aKliknij &fPPM &aaby aktywować!";
-        ItemStack it = simple(def.material(), auraName(def), def.cmd(), auraLore(d, last), false);
+        ItemStack it = simple(def.material(), auraName(def), def.model(), auraLore(d, last), false);
         ItemMeta m = it.getItemMeta();
         if (m == null) return it;
         m.setMaxStackSize(1);
@@ -154,7 +173,7 @@ public final class Items {
         lore.add(Text.sc("&eKliknij &fPPM&e, aby odblokować"));
         lore.add(Text.sc("&elub przedłużyć kostium!"));
         lore.add(Text.sc("&8Możesz też użyć w garderobie (zegar)."));
-        ItemStack it = simple(mat, Text.sc("&6&lZwój kostiumu"), c.getInt("zwoj.cmd", 2001), lore, true);
+        ItemStack it = simple(mat, Text.sc("&6&lZwój kostiumu"), "zwoj", lore, true);
         ItemMeta m = it.getItemMeta();
         if (m == null) return it;
         m.getPersistentDataContainer().set(kScrollCostume, PersistentDataType.STRING, costumeId.toLowerCase());
@@ -182,7 +201,7 @@ public final class Items {
         for (String line : t.properties(plugin)) lore.add("&8↪ " + line);
         lore.add("");
         lore.addAll(extraLore);
-        ItemStack it = simple(Material.LEATHER_CHESTPLATE, t.displayName(), t.cmd, lore, glow);
+        ItemStack it = simple(Material.LEATHER_CHESTPLATE, t.displayName(), t.model(), lore, glow);
         ItemMeta m = it.getItemMeta();
         if (m instanceof LeatherArmorMeta lm) {
             lm.setColor(Color.fromRGB(t.rgb));
@@ -197,5 +216,37 @@ public final class Items {
             it.setItemMeta(lm);
         }
         return it;
+    }
+
+    /** Kostium jako przedmiot w ekwipunku: PPM = odblokowanie/przedłużenie i założenie. */
+    public ItemStack costumeItem(CostumeType t, int days, int amount) {
+        List<String> lore = new ArrayList<>();
+        lore.add("");
+        lore.add("&7≡ " + Text.sc("&7Właściwości:"));
+        for (String line : t.properties(plugin)) lore.add("&8↪ " + line);
+        lore.add("");
+        lore.add("&8✕ " + Text.sc("&7Czas kostiumu: ") + "&e" + days + " " + Text.sc("&7dni"));
+        lore.add("");
+        lore.add(Text.sc("&aKliknij &fPPM&a, aby założyć kostium!"));
+        ItemStack it = simple(Material.LEATHER_CHESTPLATE,
+                t.displayName() + Text.sc(" &7na czas &e" + days + "d"), t.model(), lore, true);
+        ItemMeta m = it.getItemMeta();
+        if (m == null) return it;
+        if (m instanceof LeatherArmorMeta lm) lm.setColor(Color.fromRGB(t.rgb));
+        m.setMaxStackSize(16);
+        m.getPersistentDataContainer().set(kCostumeItem, PersistentDataType.STRING, t.id);
+        m.getPersistentDataContainer().set(kCostumeDays, PersistentDataType.INTEGER, days);
+        it.setItemMeta(m);
+        it.setAmount(Math.max(1, amount));
+        return it;
+    }
+
+    public CostumeItemData readCostumeItem(ItemStack it) {
+        if (it == null || !it.hasItemMeta()) return null;
+        PersistentDataContainer pdc = it.getItemMeta().getPersistentDataContainer();
+        String id = pdc.get(kCostumeItem, PersistentDataType.STRING);
+        Integer d = pdc.get(kCostumeDays, PersistentDataType.INTEGER);
+        if (id == null || d == null) return null;
+        return new CostumeItemData(id, d);
     }
 }

@@ -23,7 +23,6 @@ aury:
     nazwa: "Zakuwacza"
     kolor: "&#ff5555"
     material: AMETHYST_SHARD
-    cmd: 1001
     ilosc-efektow: 2
     domyslne: ["WEAKNESS:1", "SLOWNESS:1"]
     pula: ["WEAKNESS:1", "WEAKNESS:2", "SLOWNESS:1", "SLOWNESS:2", "MINING_FATIGUE:1", "HUNGER:1"]
@@ -31,7 +30,6 @@ aury:
     nazwa: "Wojownika"
     kolor: "&#ff3333"
     material: AMETHYST_SHARD
-    cmd: 1002
     ilosc-efektow: 2
     domyslne: ["STRENGTH:1", "RESISTANCE:1"]
     pula: ["STRENGTH:1", "STRENGTH:2", "RESISTANCE:1", "SPEED:1", "REGENERATION:1", "FIRE_RESISTANCE:1"]
@@ -39,7 +37,6 @@ aury:
     nazwa: "Zwiadowcy"
     kolor: "&#55ff55"
     material: AMETHYST_SHARD
-    cmd: 1003
     ilosc-efektow: 2
     domyslne: ["SPEED:1", "JUMP_BOOST:1"]
     pula: ["SPEED:1", "SPEED:2", "JUMP_BOOST:1", "JUMP_BOOST:2", "NIGHT_VISION:1", "DOLPHINS_GRACE:1"]
@@ -47,7 +44,6 @@ aury:
     nazwa: "Górnika"
     kolor: "&#ffaa00"
     material: AMETHYST_SHARD
-    cmd: 1004
     ilosc-efektow: 2
     domyslne: ["HASTE:1", "NIGHT_VISION:1"]
     pula: ["HASTE:1", "HASTE:2", "NIGHT_VISION:1", "FIRE_RESISTANCE:1", "WATER_BREATHING:1", "SATURATION:1"]
@@ -55,7 +51,6 @@ aury:
     nazwa: "Anioła"
     kolor: "&#ffffaa"
     material: AMETHYST_SHARD
-    cmd: 1005
     ilosc-efektow: 2
     domyslne: ["REGENERATION:1", "ABSORPTION:1"]
     pula: ["REGENERATION:1", "ABSORPTION:1", "ABSORPTION:2", "HEALTH_BOOST:1", "HEALTH_BOOST:2", "RESISTANCE:1"]
@@ -63,7 +58,22 @@ aury:
 # Zwoje (przedłużanie / odblokowanie kostiumów)
 zwoj:
   material: PAPER
-  cmd: 2001
+
+# Widoczność kostiumów (pakiety - prawdziwy pancerz zostaje nietknięty)
+kostiumy-widocznosc:
+  # czy sam gracz widzi kostium na sobie (F5)
+  widoczny-dla-siebie: true
+  # true = kostium zasłania wygląd prawdziwego pancerza, false = tylko puste sloty
+  ukryj-prawdziwy-pancerz: true
+  zasieg: 64
+  odswiezanie-ticki: 5
+
+# Napisy na środku ekranu
+tytuly:
+  kostium-zalozony: "&a&lZałożono kostium"
+  kostium-zdjety: "&c&lZdjęto kostium"
+  kostium-wygasl: "&4&lKostium wygasł"
+  aura-aktywowana: "&d&lAktywowano aurę"
 
 # Kostiumy - wartości liczbowe
 kostiumy:
@@ -134,6 +144,7 @@ wiadomosci:
   prezent: "&dDostałeś prezent urodzinowy!"
   admin-pomoc:
     - "&6/adminszafka give aura <gracz> <aura> [dni]"
+    - "&6/adminszafka give kostium <gracz> <kostium> <dni> [ilosc]"
     - "&6/adminszafka give zwoj <gracz> <kostium|*> <dni> [ilosc]"
     - "&6/adminszafka kostium <give|take> <gracz> <kostium> [dni]"
     - "&6/adminszafka reload"
