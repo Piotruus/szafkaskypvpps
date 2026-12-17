@@ -1,0 +1,25 @@
+name: Szafka
+version: '${project.version}'
+main: pl.szafka.SzafkaPlugin
+api-version: '1.21'
+description: "Szafka z aurami i kostiumami"
+
+commands:
+  szafka:
+    description: Otwiera garderobe (aury i kostiumy)
+    aliases: [szafa]
+  kostium:
+    description: Otwiera liste kostiumow
+    aliases: [kostiumy]
+  aury:
+    description: Informacje o aurach
+    aliases: [aura]
+  adminszafka:
+    description: Komendy administracyjne szafki
+    aliases: [aszafka, aszafa]
+
+permissions:
+  szafka.use:
+    default: true
+  szafka.admin:
+    default: op

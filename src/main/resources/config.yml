@@ -1,0 +1,144 @@
+# ===========================================================
+#  SZAFKA - konfiguracja
+# ===========================================================
+
+# Czcionka "ᴍᴀłᴇ ᴋᴀᴘɪᴛᴀʟɪᴋɪ" w nazwach, tytułach i nagłówkach
+maly-tekst: true
+
+ustawienia:
+  # 3x SHIFT - czas w jakim trzeba wcisnąć shift 3 razy (ms)
+  shift-okno-ms: 1500
+  # Cooldown na umiejętność "3x SHIFT" (sekundy)
+  shift-cooldown-sekundy: 20
+
+# Ustawienia aur
+aury-ustawienia:
+  koszt-przelosowania-lvl: 5
+  # po ilu dniach wygasa aura nadana komendą (jeśli nie podano dni)
+  domyslne-dni: 7
+
+# Efekty w formacie TYP:POZIOM (poziom 1 = efekt I)
+aury:
+  zakuwacza:
+    nazwa: "Zakuwacza"
+    kolor: "&#ff5555"
+    material: AMETHYST_SHARD
+    cmd: 1001
+    ilosc-efektow: 2
+    domyslne: ["WEAKNESS:1", "SLOWNESS:1"]
+    pula: ["WEAKNESS:1", "WEAKNESS:2", "SLOWNESS:1", "SLOWNESS:2", "MINING_FATIGUE:1", "HUNGER:1"]
+  wojownika:
+    nazwa: "Wojownika"
+    kolor: "&#ff3333"
+    material: AMETHYST_SHARD
+    cmd: 1002
+    ilosc-efektow: 2
+    domyslne: ["STRENGTH:1", "RESISTANCE:1"]
+    pula: ["STRENGTH:1", "STRENGTH:2", "RESISTANCE:1", "SPEED:1", "REGENERATION:1", "FIRE_RESISTANCE:1"]
+  zwiadowcy:
+    nazwa: "Zwiadowcy"
+    kolor: "&#55ff55"
+    material: AMETHYST_SHARD
+    cmd: 1003
+    ilosc-efektow: 2
+    domyslne: ["SPEED:1", "JUMP_BOOST:1"]
+    pula: ["SPEED:1", "SPEED:2", "JUMP_BOOST:1", "JUMP_BOOST:2", "NIGHT_VISION:1", "DOLPHINS_GRACE:1"]
+  gornika:
+    nazwa: "Górnika"
+    kolor: "&#ffaa00"
+    material: AMETHYST_SHARD
+    cmd: 1004
+    ilosc-efektow: 2
+    domyslne: ["HASTE:1", "NIGHT_VISION:1"]
+    pula: ["HASTE:1", "HASTE:2", "NIGHT_VISION:1", "FIRE_RESISTANCE:1", "WATER_BREATHING:1", "SATURATION:1"]
+  aniola:
+    nazwa: "Anioła"
+    kolor: "&#ffffaa"
+    material: AMETHYST_SHARD
+    cmd: 1005
+    ilosc-efektow: 2
+    domyslne: ["REGENERATION:1", "ABSORPTION:1"]
+    pula: ["REGENERATION:1", "ABSORPTION:1", "ABSORPTION:2", "HEALTH_BOOST:1", "HEALTH_BOOST:2", "RESISTANCE:1"]
+
+# Zwoje (przedłużanie / odblokowanie kostiumów)
+zwoj:
+  material: PAPER
+  cmd: 2001
+
+# Kostiumy - wartości liczbowe
+kostiumy:
+  og:
+    drop-procent: 25
+    # bloki z generatorów (po ich zniszczeniu dostajesz bonus do dropu)
+    generatory: [COBBLESTONE, STONE, OBSIDIAN, BASALT, COBBLED_DEEPSLATE, DEEPSLATE, NETHERRACK]
+  stivka:
+    perk-bonus: 5
+  profesorka:
+    perk-bonus: 5
+    blokada-szansa: 15
+    blokada-ponizej-hp: 4.0
+    shift-sekundy: 2
+  wilkolaczka:
+    perk-bonus: 5
+    wscieklizna-szansa: 10
+    wscieklizna-sekundy: 8
+    shift-sekundy: 10
+    shift-poziom: 4
+  plazowicza:
+    perk-bonus: 5
+    blokada-perka-szansa: 10
+    blokada-perka-sekundy: 5
+    pomniejszenie-procent: 20
+    shift-sekundy: 6
+  kostka:
+    perk-bonus: 5
+    elytra-oszczednosc: 50
+    prezent-szansa: 10
+    prezent-cooldown-sekundy: 30
+    shift-sekundy: 6
+    prezenty: ["CAKE:1", "COOKIE:8", "GOLDEN_APPLE:1", "FIREWORK_ROCKET:8", "EXPERIENCE_BOTTLE:4", "DIAMOND:1"]
+
+# Perki wbudowane w plugin. Szansa = bonus z kostiumu + bazowa z permisji:
+#   szafka.perk.szczesciarz.<procent>   szafka.perk.drugie_zycie.<procent>
+#   szafka.perk.zwiekszone_obrazenia.<procent>   szafka.perk.zycie.<procent>
+perki:
+  drugie-zycie-hp: 6.0
+  drugie-zycie-cooldown-sekundy: 60
+  zwiekszone-obrazenia-mnoznik: 1.5
+
+wiadomosci:
+  prefix: "&8[&6Szafka&8] &7"
+  brak-uprawnien: "&cNie masz uprawnień."
+  tylko-gracz: "&cTa komenda jest tylko dla graczy."
+  aura-aktywowana: "&aAktywowano aurę {aura}&a!"
+  aura-ma-aktywna: "&cMasz już aktywną aurę. Zdejmij ją w &6/szafka&c."
+  aura-zdjeta: "&7Zdjęto aurę. Przedmiot wrócił do ekwipunku."
+  aura-wygasla: "&cTwoja aura wygasła."
+  aura-smierc: "&cStraciłeś aurę przez śmierć."
+  aura-brak: "&cNie masz aktywnej aury."
+  aura-przelosowana: "&aPrzelosowano efekty aury!"
+  brak-lvl: "&cPotrzebujesz &e{lvl} &cpoziomów doświadczenia."
+  kostium-zalozony: "&aZałożono kostium {kostium}&a."
+  kostium-zdjety: "&7Zdjęto kostium."
+  kostium-wygasl: "&cTwój kostium {kostium} &cwygasł."
+  kostium-brak: "&cNie posiadasz tego kostiumu."
+  kostium-brak-aktywnego: "&cNie masz aktywnego kostiumu."
+  kostium-przedluzony: "&aKostium {kostium} &aprzedłużony do &e{data}&a."
+  kostium-odblokowany: "&aOdblokowano kostium {kostium} &ado &e{data}&a."
+  zwoj-brak: "&cNie masz zwoju pasującego do tego kostiumu."
+  shift-cooldown: "&cUmiejętność kostiumu będzie gotowa za {sek}s."
+  perk-zablokowany: "&cTwoje perki zostały zablokowane na {sek}s!"
+  perk-zablokowales: "&aZablokowałeś perki przeciwnika!"
+  blokada-hita: "&bKostium zablokował cios!"
+  drugie-zycie: "&dDrugie życie uratowało Cię przed śmiercią!"
+  prezent: "&dDostałeś prezent urodzinowy!"
+  admin-pomoc:
+    - "&6/adminszafka give aura <gracz> <aura> [dni]"
+    - "&6/adminszafka give zwoj <gracz> <kostium|*> <dni> [ilosc]"
+    - "&6/adminszafka kostium <give|take> <gracz> <kostium> [dni]"
+    - "&6/adminszafka reload"
+  admin-nie-ma-gracza: "&cGracz nie jest online."
+  admin-zla-aura: "&cNie ma takiej aury."
+  admin-zly-kostium: "&cNie ma takiego kostiumu."
+  admin-ok: "&aGotowe."
+  admin-reload: "&aPrzeładowano konfigurację."
