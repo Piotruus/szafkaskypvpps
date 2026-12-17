@@ -191,7 +191,7 @@ public final class Items {
             if (armor != null) {
                 lm.addAttributeModifier(armor, new AttributeModifier(
                         new NamespacedKey(plugin, "ikona_" + t.id), 3.0,
-                        AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.BODY));
+                        AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST));
                 lm.removeItemFlags(ItemFlag.HIDE_ATTRIBUTES);
             }
             it.setItemMeta(lm);
